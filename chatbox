@@ -1,1 +1,152 @@
-ch
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.*;
+
+public class ChatForm implements ActionListener {
+
+    JFrame frame;
+    JPanel panel, chatPanel;
+
+    JTextArea chatArea;
+    JTextField txtmessage;
+
+    JButton btnsend, btnreset;
+
+    JMenuBar menubar;
+    JMenu file, view, settings, help;
+
+    JMenuItem exit, clear, about;
+
+    void display() {
+
+        // Create Frame
+        frame = new JFrame("Chat Frame");
+        frame.setSize(850, 600);
+        frame.setLocationRelativeTo(null);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // Create MenuBar
+        menubar = new JMenuBar();
+
+        file = new JMenu("File");
+        view = new JMenu("View");
+        settings = new JMenu("Settings");
+        help = new JMenu("Help");
+
+        exit = new JMenuItem("Exit");
+        clear = new JMenuItem("Clear Chat");
+        about = new JMenuItem("About");
+
+        exit.addActionListener(this);
+        clear.addActionListener(this);
+        about.addActionListener(this);
+
+        file.add(exit);
+        view.add(clear);
+        help.add(about);
+
+        menubar.add(file);
+        menubar.add(view);
+        menubar.add(settings);
+        menubar.add(help);
+
+        frame.setJMenuBar(menubar);
+
+        // Create Main Panel
+        panel = new JPanel();
+        panel.setLayout(new BorderLayout());
+
+        // Create Chat Area
+        chatArea = new JTextArea();
+        chatArea.setEditable(false);
+        chatArea.setFont(new Font("Arial", Font.PLAIN, 16));
+
+        JScrollPane scroll = new JScrollPane(chatArea);
+
+        panel.add(scroll, BorderLayout.CENTER);
+
+        // Create Chat Panel
+        chatPanel = new JPanel();
+        chatPanel.setBorder(
+            BorderFactory.createTitledBorder("Chat")
+        );
+
+        chatPanel.setLayout(new FlowLayout());
+
+        // Create Components
+        JLabel lbltext = new JLabel("Enter Text");
+
+        txtmessage = new JTextField(15);
+
+        btnsend = new JButton("Send");
+        btnreset = new JButton("Reset");
+
+        btnsend.addActionListener(this);
+        btnreset.addActionListener(this);
+
+        // Add Components
+        chatPanel.add(lbltext);
+        chatPanel.add(txtmessage);
+        chatPanel.add(btnsend);
+        chatPanel.add(btnreset);
+
+        panel.add(chatPanel, BorderLayout.SOUTH);
+
+        frame.add(panel);
+
+        frame.setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        if (e.getSource().equals(btnsend)) {
+
+            String message = txtmessage.getText();
+
+            if (!message.isEmpty()) {
+
+                chatArea.append("You: " + message + "\n");
+
+                txtmessage.setText("");
+            }
+
+            else {
+
+                JOptionPane.showMessageDialog(
+                    frame, "Please enter a message"
+                );
+            }
+        }
+
+        else if (e.getSource().equals(btnreset)) {
+
+            chatArea.setText("");
+            txtmessage.setText("");
+        }
+
+        else if (e.getSource().equals(exit)) {
+
+            System.exit(0);
+        }
+
+        else if (e.getSource().equals(clear)) {
+
+            chatArea.setText("");
+        }
+
+        else if (e.getSource().equals(about)) {
+
+            JOptionPane.showMessageDialog(
+                frame, "Simple Chat Application"
+            );
+        }
+    }
+
+    public static void main(String[] args) {
+
+        ChatForm chat = new ChatForm();
+        chat.display();
+    }
+}
